@@ -81,7 +81,7 @@ aidoku serve package.aix
   MangaDex API at `https://mangadex.org`
 - `fr.lelmanga`: Lelmanga, French manga scans from
   `https://www.lelmanga.com`
-- `fr.animesama`: Anime-Sama, French scans section of `https://anime-sama.to`
+- `fr.animesama`: Anime-Sama, French scans section of `https://anime-sama.tv`
 
 ## Updating And Publishing
 

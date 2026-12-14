@@ -1,6 +1,6 @@
 # Anime-Sama
 
-Aidoku source for the scans section of `https://anime-sama.to`.
+Aidoku source for the scans section of `https://anime-sama.tv`.
 
 Supports catalog/search pages (scans only), genre/status/sort filters, manga
 details, chapter lists and reader pages.
