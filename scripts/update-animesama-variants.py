@@ -22,7 +22,7 @@ import time
 import urllib.request
 
 # Same overrides as scripts/verify-animesama.sh.
-BASE_URL = os.environ.get("ANIMESAMA_BASE_URL", "https://anime-sama.to")
+BASE_URL = os.environ.get("ANIMESAMA_BASE_URL", "https://anime-sama.tv")
 USER_AGENT = os.environ.get("ANIMESAMA_USER_AGENT", "Mozilla/5.0 (Aidoku)")
 OUTPUT = pathlib.Path(__file__).resolve().parent.parent / "sources/fr.animesama/src/variants.rs"
 CARD = re.compile(r'class="as-carte as-carte-oeuvre" data-url="/catalogue/([^/"]+)')

@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOURCE_DIR="$ROOT_DIR/sources/fr.animesama"
 SOURCE_ID="fr.animesama"
-BASE_URL="${ANIMESAMA_BASE_URL:-https://anime-sama.to}"
+BASE_URL="${ANIMESAMA_BASE_URL:-https://anime-sama.tv}"
 USER_AGENT="${ANIMESAMA_USER_AGENT:-Mozilla/5.0 (Aidoku)}"
 
 fetch() {
@@ -65,9 +65,9 @@ require_regex "detail scan panels" "$detail_html" "panneauScan\\(\"Scans \\(coul
 require_contains "reader title" "$reader_html" "id=\"titreOeuvre\""
 require_contains "reader chapter list script" "$reader_html" "creerListe(1, 262);newSP(262.5);"
 require_regex "page count api" "$api_json" "^\\{\"1\":[0-9]+"
-# Folder names keep the title's trailing spaces ("Blue Lock  ").
-require_contains "reader raw title" "$(fetch "$BASE_URL/catalogue/blue-lock/scan/vf/")" "class=\"ct-titre\">Blue Lock  <"
-require_regex "page count api raw title" "$(fetch "$BASE_URL/s2/scans/get_nb_chap_et_img.php?oeuvre=Blue%20Lock%20%20")" "^\\{\"1\":[0-9]+"
+# The API takes the reader title as is (the site trimmed "Blue Lock  " to "Blue Lock").
+require_contains "reader raw title" "$(fetch "$BASE_URL/catalogue/blue-lock/scan/vf/")" "class=\"ct-titre\">Blue Lock<"
+require_regex "page count api raw title" "$(fetch "$BASE_URL/s2/scans/get_nb_chap_et_img.php?oeuvre=Blue%20Lock")" "^\\{\"1\":[0-9]+"
 
 require_contains "detail webtoon badge" "$(fetch "$BASE_URL/catalogue/solo-leveling/")" "class=\"type-badge webtoon\""
 require_regex "page-by-page api" "$(fetch "$BASE_URL/s2/scans/get_nb_chap_et_img.php?oeuvre=Dragon%20Ball%20pp")" "^\\{\"1\":[0-9]+"

@@ -4,14 +4,14 @@
     {
       "id": "fr.animesama",
       "name": "Anime-Sama",
-      "version": 3,
-      "iconURL": "icons/fr.animesama-v3.png",
-      "downloadURL": "sources/fr.animesama-v3.aix",
+      "version": 4,
+      "iconURL": "icons/fr.animesama-v4.png",
+      "downloadURL": "sources/fr.animesama-v4.aix",
       "languages": [
         "fr"
       ],
       "contentRating": 1,
-      "baseURL": "https://anime-sama.to"
+      "baseURL": "https://anime-sama.tv"
     },
     {
       "id": "fr.lelmanga",

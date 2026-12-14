@@ -21,7 +21,7 @@ use alloc::{
     vec::Vec,
 };
 
-const BASE_URL: &str = "https://anime-sama.to";
+const BASE_URL: &str = "https://anime-sama.tv";
 const USER_AGENT: &str = "Mozilla/5.0 (Aidoku)";
 
 struct AnimeSama;
@@ -112,7 +112,11 @@ impl Source for AnimeSama {
         // Some works also have a "<name> pp" folder with single pages instead of the
         // merged vertical strips; the site's own page-by-page mode prefers it.
         let page_by_page = format!("{oeuvre} pp");
-        let names = [page_by_page.as_str(), oeuvre];
+        // Keys saved before the site trimmed its folder names ("Blue Lock  ") need the trimmed name.
+        let mut names = vec![page_by_page.as_str(), oeuvre];
+        if oeuvre.trim() != oeuvre {
+            names.push(oeuvre.trim());
+        }
         let requests = names
             .iter()
             .map(|name| page_counts_request(name))
@@ -428,7 +432,7 @@ fn parse_scan_panels(raw: &str) -> Vec<(String, String)> {
 }
 
 /// The reader script sends `#titreOeuvre`'s innerHTML to the API, so keep it raw:
-/// no trim, the folder name can end with spaces ("Blue Lock  ").
+/// no trim: a folder name may end with spaces.
 fn reader_title(reader: &str) -> Option<String> {
     let start = reader.find("id=\"titreOeuvre\"")?;
     let rest = &reader[start..];
