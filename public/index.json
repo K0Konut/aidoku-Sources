@@ -14,6 +14,18 @@
       "baseURL": "https://anime-sama.tv"
     },
     {
+      "id": "fr.comicstracker",
+      "name": "Comics Tracker",
+      "version": 1,
+      "iconURL": "icons/fr.comicstracker-v1.png",
+      "downloadURL": "sources/fr.comicstracker-v1.aix",
+      "languages": [
+        "fr"
+      ],
+      "contentRating": 1,
+      "baseURL": "https://comics-tracker.net"
+    },
+    {
       "id": "fr.lelmanga",
       "name": "Lelmanga",
       "version": 1,
