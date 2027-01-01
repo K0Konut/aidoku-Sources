@@ -51,6 +51,11 @@ sources/
     res/filters.json
     res/source.json
     res/icon.png
+  fr.comicstracker/
+    Cargo.toml
+    src/lib.rs
+    res/source.json
+    res/icon.png
 ```
 
 The important file is `res/source.json`. It defines the source id, display name,
@@ -82,6 +87,8 @@ aidoku serve package.aix
 - `fr.lelmanga`: Lelmanga, French manga scans from
   `https://www.lelmanga.com`
 - `fr.animesama`: Anime-Sama, French scans section of `https://anime-sama.tv`
+- `fr.comicstracker`: Comics Tracker, French comics from
+  `https://comics-tracker.net`
 
 ## Updating And Publishing
 
@@ -107,6 +114,8 @@ scripts/verify-mangadex.sh
 scripts/verify-lelmanga.sh
 # or
 scripts/verify-animesama.sh
+# or
+scripts/verify-comicstracker.sh
 ```
 
 For Anime-Sama, refresh the list of works with several scan versions first
